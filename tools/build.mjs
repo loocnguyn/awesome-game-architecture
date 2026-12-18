@@ -1,7 +1,6 @@
 // Builds the website in dist/ from README.md and genres/*.md. No dependencies. Fails when a guide is incomplete.
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { diagram } from "./diagram.mjs";
-import { icon } from "./icons.mjs";
 import { blocks, escape, inline } from "./markdown.mjs";
 
 const REPO = "https://github.com/loocnguyn/awesome-game-architecture";
@@ -37,6 +36,13 @@ const missing = files.filter((slug) => !order.some((row) => row[2] === slug));
 if (missing.length || order.length !== files.length) throw new Error(`README.md table and genres/ differ: ${missing}`);
 const guides = order.map(([, name, slug, line, patterns]) => ({ name, slug, line, patterns, ...sections(read(`genres/${slug}.md`)) }));
 
+// One real screenshot per game type. credits.json names the game, its link and its license.
+const credits = JSON.parse(read("site/shots/credits.json"));
+for (const { slug } of guides) {
+  if (!credits[slug] || !existsSync(new URL(`site/shots/${slug}.webp`, root))) throw new Error(`site/shots: no picture or credit for ${slug}`);
+}
+const shot = (guide, extra = "") => `<img src="/shots/${guide.slug}.webp" width="720" height="405" alt="Screenshot of ${escape(credits[guide.slug].game)}"${extra}>`;
+
 const prompt = (path) => `Read ${RAW}/${path}\nand follow it to plan the structure of my game before writing code.`;
 const copy = (text, label) => `<button type="button" class="btn" data-copy="${escape(text)}">${label}</button>`;
 
@@ -52,14 +58,14 @@ function page({ title, description, path, body }) {
 <meta property="og:title" content="${escape(title)}">
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:url" content="${SITE}${path}">
-<meta property="og:image" content="${SITE}/og.png">
+<meta property="og:image" content="${SITE}/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="/">${icon("platformer")}<span>Game Architecture</span></a>
+<a class="brand" href="/">Game Architecture</a>
 <nav><a href="/#problem-to-pattern">Patterns</a><a href="/#start-a-project">Templates</a><a href="${REPO}">GitHub</a></nav>
 </div></header>
 <main class="wrap">
@@ -89,7 +95,8 @@ function guidePage(guide, index) {
     description: guide.line,
     path: `/${guide.slug}/`,
     body: `<p class="crumb"><a href="/#pick-your-game-type">All game types</a></p>
-<section class="hero small">${icon(guide.slug)}<div><h1>${escape(guide.name)}</h1><p class="lede">${inline(guide.line, link)}</p></div></section>
+<section class="hero split"><div><h1>${escape(guide.name)}</h1><p class="lede">${inline(guide.line, link)}</p></div>
+<figure>${shot(guide)}<figcaption><a href="${escape(credits[guide.slug].url)}">${escape(credits[guide.slug].game)}</a>, ${escape(credits[guide.slug].license)}</figcaption></figure></section>
 <div class="two">
 <section><h2>How it fits together</h2>${legend}${diagram(mermaid[1], `How the parts of a ${guide.name} game connect`)}</section>
 <section><h2>What each part does</h2><div class="parts">${render(get("What each part does"))}</div></section>
@@ -112,10 +119,8 @@ const home = page({
   title: "Game Architecture: how to structure a game, by game type",
   description: `Pick the game you are making and see which parts it needs, how they connect, and open source games to learn from. ${guides.length} game types.`,
   path: "/",
-  body: `<section class="hero"><div><h1>How do I structure my game?</h1>
-<p class="lede">Pick what you are making. You get a picture of the parts, what each one does, and open source games to learn from.</p></div></section>
-<section id="pick-your-game-type"><h2>Pick your game type</h2>
-<div class="grid">${guides.map((g) => `<a class="card" href="/${g.slug}/">${icon(g.slug)}<h3>${escape(g.name)}</h3><p>${inline(g.line, link)}</p></a>`).join("")}</div>
+  body: `<section id="pick-your-game-type"><h1>How do I structure my game?</h1>
+<div class="grid">${guides.map((g, i) => `<a class="card" href="/${g.slug}/">${shot(g, i > 5 ? ' loading="lazy"' : "")}<h2>${escape(g.name)}</h2><p>${inline(g.line, link)}</p></a>`).join("")}</div>
 <p>Making a mix? Take the page of the part that is hardest, usually the one with the most objects or the most rules.</p></section>
 ${[...readme.body].filter(([title]) => !skip.has(title)).map(([title, text]) => `<section id="${anchor(title)}" class="${anchor(title)}"><h2>${escape(title)}</h2>${render(text)}</section>`).join("\n")}
 <section class="ai" id="use-it-with-an-ai-agent"><h2>Use it with an AI agent</h2><pre><code>${escape(prompt("skills/game-architecture/SKILL.md"))}</code></pre>${copy(prompt("skills/game-architecture/SKILL.md"), "Copy prompt")}</section>`,
@@ -136,8 +141,4 @@ for (const [path, html] of pages) {
   mkdirSync(new URL(`.${path}`, dist), { recursive: true });
   writeFileSync(new URL(`.${path}index.html`, dist), html);
 }
-writeFileSync(
-  new URL("favicon.svg", dist),
-  icon("platformer").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ').replace("0 0 10 8", "0 -1 10 10"),
-);
 console.log(`Built ${pages.size} pages.`);

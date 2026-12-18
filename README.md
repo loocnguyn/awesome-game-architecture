@@ -5,7 +5,7 @@ off and why, what belongs in data files, what to test first, templates to start 
 
 **[Open the website](https://awesome-game-architecture.vercel.app)**: same content, easier to browse.
 
-[![18 game types, each with a picture of its parts](docs/screenshot.png)](https://awesome-game-architecture.vercel.app)
+[![The website: 18 game types, each with a screenshot](docs/screenshot.jpg)](https://awesome-game-architecture.vercel.app)
 
 ## Pick your game type
 

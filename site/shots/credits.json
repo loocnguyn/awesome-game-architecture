@@ -1,0 +1,92 @@
+{
+  "platformer": {
+    "game": "Godot 2D platformer demo",
+    "url": "https://github.com/godotengine/godot-demo-projects",
+    "license": "MIT"
+  },
+  "top-down-shooter": {
+    "game": "Kenney Space Shooter Redux",
+    "url": "https://kenney.nl/assets/space-shooter-redux",
+    "license": "CC0"
+  },
+  "survivors-like": {
+    "game": "Survivors Starter Kit",
+    "url": "https://github.com/DarkRewar/SurvivorsStarterKit",
+    "license": "MIT"
+  },
+  "roguelike": {
+    "game": "Godot roguelike example",
+    "url": "https://github.com/statico/godot-roguelike-example",
+    "license": "MIT"
+  },
+  "turn-based-rpg": {
+    "game": "Godot Barebone RPG",
+    "url": "https://github.com/Hairic95/Godot-Barebone-RPG",
+    "license": "MIT"
+  },
+  "tactics": {
+    "game": "Godot Tactical RPG",
+    "url": "https://github.com/ramaureirac/godot-tactical-rpg",
+    "license": "MIT"
+  },
+  "tower-defense": {
+    "game": "Godot 4 Tower Defense Template",
+    "url": "https://github.com/ape1121/Godot-4-Tower-Defense-Template",
+    "license": "MIT"
+  },
+  "rts": {
+    "game": "Godot Open RTS",
+    "url": "https://github.com/lampe-games/godot-open-rts",
+    "license": "MIT"
+  },
+  "idle": {
+    "game": "Idle Hunt",
+    "url": "https://github.com/loocnguyn",
+    "license": "CC0 art"
+  },
+  "card-game": {
+    "game": "Card Framework",
+    "url": "https://github.com/chun92/card-framework",
+    "license": "MIT"
+  },
+  "puzzle-match-3": {
+    "game": "Kenney Match-3 kit",
+    "url": "https://github.com/KenneyNL/Starter-Kit-Match-3",
+    "license": "MIT"
+  },
+  "city-builder-factory": {
+    "game": "Kenney City Builder kit",
+    "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder",
+    "license": "MIT"
+  },
+  "voxel-survival": {
+    "game": "Godot voxel demo",
+    "url": "https://github.com/godotengine/godot-demo-projects",
+    "license": "MIT"
+  },
+  "visual-novel": {
+    "game": "Monogatari",
+    "url": "https://github.com/Monogatari/Monogatari",
+    "license": "MIT"
+  },
+  "fps": {
+    "game": "Kenney FPS kit",
+    "url": "https://github.com/KenneyNL/Starter-Kit-FPS",
+    "license": "MIT"
+  },
+  "racing": {
+    "game": "Kenney Racing kit",
+    "url": "https://github.com/KenneyNL/Starter-Kit-Racing",
+    "license": "MIT"
+  },
+  "fighting": {
+    "game": "StreetFighter2D-Game",
+    "url": "https://github.com/sujalvk888/StreetFighter2D-Game",
+    "license": "MIT"
+  },
+  "online-multiplayer": {
+    "game": "Godot multiplayer bomber demo",
+    "url": "https://github.com/godotengine/godot-demo-projects",
+    "license": "MIT"
+  }
+}
