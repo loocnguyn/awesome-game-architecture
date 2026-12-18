@@ -5,5 +5,8 @@
 - Fill in the license column. Write "None stated, read only" when there is no license.
 - For a new game type, copy the headings of a page in `genres/`, add a row to the table in README.md, and add the page to
   `skills/game-architecture/SKILL.md`.
+- The website is built from these files, so there is nothing to copy. `node tools/build.mjs` checks every page and writes
+  `dist/`. A new game type also needs a small picture in `tools/icons.mjs`.
+- In a diagram, each arrow goes from one row to the next. The build says which arrow does not.
 - Keep advice specific: name the problem before the pattern.
 - Plain English, short sentences. Commits use Conventional Commits.

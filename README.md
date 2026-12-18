@@ -3,6 +3,10 @@
 How to structure a game, by game type. Pick what you are making and get a sensible set of modules, the patterns that pay
 off and why, what belongs in data files, what to test first, templates to start from, and open source games to read.
 
+**[Open the website](https://awesome-game-architecture.vercel.app)**: same content, easier to browse.
+
+[![18 game types, each with a picture of its parts](docs/screenshot.png)](https://awesome-game-architecture.vercel.app)
+
 ## Pick your game type
 
 | Game type | In one line | Main patterns |
