@@ -2,7 +2,34 @@
 
 Every frame counts, and online play needs rollback from the first day.
 
-## Shape
+## How it fits together
+
+```mermaid
+flowchart TB
+  st["Buttons"]:::input
+  ib["InputBuffer"]:::rules
+  re["Other player"]:::input
+  mo["Move data"]:::data
+  sp["step"]:::rules
+  gs["GameState"]:::rules
+  vi["View"]:::screen
+  co["Copies for rollback"]:::rules
+  st -->|presses| ib
+  ib -->|motions| sp
+  re -->|inputs| sp
+  mo -->|frames| sp
+  sp -->|next frame| gs
+  gs -->|draws| vi
+  gs -->|saves| co
+  classDef input fill:#2f6fb5,stroke:#9cc9f5,color:#fff
+  classDef rules fill:#ffcd4a,stroke:#8a6100,color:#1b1300
+  classDef data fill:#6b3fd1,stroke:#c9b3ff,color:#fff
+  classDef screen fill:#2a7f55,stroke:#95e0b8,color:#fff
+```
+
+Blue is what the player does, yellow is rules, purple is data files, green is the screen.
+
+## What each part does
 
 - `GameState` is small, can be copied, and holds everything that matters.
 - `step(state, inputs)` advances one frame with no outside input.

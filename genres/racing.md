@@ -2,7 +2,32 @@
 
 The car model is the game. Everything else watches it.
 
-## Shape
+## How it fits together
+
+```mermaid
+flowchart TB
+  dr["Player, AI or replay"]:::input
+  tu["Tuning"]:::data
+  ve["Vehicle"]:::rules
+  tr["Track"]:::data
+  gh["Ghost"]:::rules
+  rm["RaceManager"]:::rules
+  hu["Laps and places"]:::screen
+  dr -->|steer| ve
+  tu -->|curves| ve
+  ve -->|records| gh
+  ve -->|position| rm
+  tr -->|progress| rm
+  rm -->|shows| hu
+  classDef input fill:#2f6fb5,stroke:#9cc9f5,color:#fff
+  classDef rules fill:#ffcd4a,stroke:#8a6100,color:#1b1300
+  classDef data fill:#6b3fd1,stroke:#c9b3ff,color:#fff
+  classDef screen fill:#2a7f55,stroke:#95e0b8,color:#fff
+```
+
+Blue is what the player does, yellow is rules, purple is data files, green is the screen.
+
+## What each part does
 
 - `Vehicle` takes throttle, brake and steer, from a player, an AI or a replay.
 - `Tuning` holds curves for grip, engine and drag.

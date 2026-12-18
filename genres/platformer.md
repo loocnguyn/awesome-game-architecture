@@ -2,7 +2,28 @@
 
 Movement feel is the game. Keep it in one place, with every number tunable.
 
-## Shape
+## How it fits together
+
+```mermaid
+flowchart TB
+  in["PlayerInput"]:::input
+  st["PlayerState"]:::rules
+  lv["Level"]:::data
+  mo["PlayerMotor"]:::rules
+  ca["Camera"]:::screen
+  in -->|intent| mo
+  st -->|allowed| mo
+  lv -->|tiles| mo
+  mo -->|position| ca
+  classDef input fill:#2f6fb5,stroke:#9cc9f5,color:#fff
+  classDef rules fill:#ffcd4a,stroke:#8a6100,color:#1b1300
+  classDef data fill:#6b3fd1,stroke:#c9b3ff,color:#fff
+  classDef screen fill:#2a7f55,stroke:#95e0b8,color:#fff
+```
+
+Blue is what the player does, yellow is rules, purple is data files, green is the screen.
+
+## What each part does
 
 - `PlayerInput` turns buttons into intent (move, jump pressed, jump held) and stores a short jump buffer.
 - `PlayerMotor` owns velocity, gravity, coyote time and collision. Nothing else moves the player.

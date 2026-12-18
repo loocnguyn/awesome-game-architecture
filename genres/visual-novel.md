@@ -2,7 +2,30 @@
 
 Writers must work without programmers, and any line must be a safe place to save.
 
-## Shape
+## How it fits together
+
+```mermaid
+flowchart TB
+  sf["Script files"]:::data
+  ch["Choice"]:::input
+  sr["StoryRunner"]:::rules
+  va["Variables"]:::rules
+  st["Stage"]:::screen
+  hi["History"]:::rules
+  sf -->|text| sr
+  ch -->|picks| sr
+  sr -->|sets| va
+  sr -->|commands| st
+  sr -->|each line| hi
+  classDef input fill:#2f6fb5,stroke:#9cc9f5,color:#fff
+  classDef rules fill:#ffcd4a,stroke:#8a6100,color:#1b1300
+  classDef data fill:#6b3fd1,stroke:#c9b3ff,color:#fff
+  classDef screen fill:#2a7f55,stroke:#95e0b8,color:#fff
+```
+
+Blue is what the player does, yellow is rules, purple is data files, green is the screen.
+
+## What each part does
 
 - `Script` files hold text and choices, written by the writer.
 - `StoryRunner` steps through them and gives out lines, choices and commands.

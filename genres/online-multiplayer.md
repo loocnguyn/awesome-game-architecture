@@ -2,7 +2,32 @@
 
 Decide who owns the truth before writing any gameplay.
 
-## Shape
+## How it fits together
+
+```mermaid
+flowchart TB
+  ke["Buttons"]:::input
+  cl["Client"]:::rules
+  ss["Session"]:::rules
+  sv["Server"]:::rules
+  si["Simulation"]:::rules
+  sn["Snapshot"]:::rules
+  ot["Every screen"]:::screen
+  ke -->|presses| cl
+  cl -->|input| sv
+  ss -->|who is in| sv
+  sv -->|runs| si
+  si -->|result| sn
+  sn -->|sent to all| ot
+  classDef input fill:#2f6fb5,stroke:#9cc9f5,color:#fff
+  classDef rules fill:#ffcd4a,stroke:#8a6100,color:#1b1300
+  classDef data fill:#6b3fd1,stroke:#c9b3ff,color:#fff
+  classDef screen fill:#2a7f55,stroke:#95e0b8,color:#fff
+```
+
+Blue is what the player does, yellow is rules, purple is data files, green is the screen.
+
+## What each part does
 
 - `Server` owns the world and checks every request.
 - `Client` sends input, predicts its own player and corrects itself.

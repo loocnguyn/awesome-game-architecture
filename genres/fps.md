@@ -2,7 +2,34 @@
 
 Crisp input, and a clear line between what the player sees and what the game decides.
 
-## Shape
+## How it fits together
+
+```mermaid
+flowchart TB
+  mk["Mouse and keys"]:::input
+  se["AiSenses"]:::rules
+  pc["PlayerController"]:::rules
+  br["AiBrain"]:::rules
+  ws["WeaponState"]:::rules
+  vm["ViewModel"]:::screen
+  hs["HitScan or Projectile"]:::rules
+  de["DamageEvent"]:::rules
+  mk -->|look, move| pc
+  se -->|sees| br
+  pc -->|fire| ws
+  br -->|fire| ws
+  ws -->|recoil| vm
+  ws -->|shot| hs
+  hs -->|hit| de
+  classDef input fill:#2f6fb5,stroke:#9cc9f5,color:#fff
+  classDef rules fill:#ffcd4a,stroke:#8a6100,color:#1b1300
+  classDef data fill:#6b3fd1,stroke:#c9b3ff,color:#fff
+  classDef screen fill:#2a7f55,stroke:#95e0b8,color:#fff
+```
+
+Blue is what the player does, yellow is rules, purple is data files, green is the screen.
+
+## What each part does
 
 - `PlayerController` handles look every frame and movement in fixed steps.
 - `WeaponState` runs equip, ready, fire and reload.

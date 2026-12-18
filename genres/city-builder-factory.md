@@ -2,7 +2,30 @@
 
 Thousands of buildings that rarely change, and flows that always do.
 
-## Shape
+## How it fits together
+
+```mermaid
+flowchart TB
+  bu["Build button"]:::input
+  bd["Building data"]:::data
+  wo["World"]:::rules
+  ne["Network"]:::rules
+  sy["Systems"]:::rules
+  ov["Overlay"]:::screen
+  bu -->|place| wo
+  bd -->|definition| wo
+  wo -->|changes| ne
+  ne -->|links| sy
+  sy -->|numbers| ov
+  classDef input fill:#2f6fb5,stroke:#9cc9f5,color:#fff
+  classDef rules fill:#ffcd4a,stroke:#8a6100,color:#1b1300
+  classDef data fill:#6b3fd1,stroke:#c9b3ff,color:#fff
+  classDef screen fill:#2a7f55,stroke:#95e0b8,color:#fff
+```
+
+Blue is what the player does, yellow is rules, purple is data files, green is the screen.
+
+## What each part does
 
 - `World` stores tiles in chunks.
 - `Network` groups connected roads, pipes or belts, and is rebuilt only where it changed.

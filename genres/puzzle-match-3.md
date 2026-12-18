@@ -2,7 +2,28 @@
 
 A small board with exact rules. The animation is the hard part.
 
-## Shape
+## How it fits together
+
+```mermaid
+flowchart TB
+  sw["Swipe"]:::input
+  lv["Level and goals"]:::data
+  bo["Board"]:::rules
+  re["resolve"]:::rules
+  bv["BoardView"]:::screen
+  sw -->|swap| bo
+  lv -->|setup| bo
+  bo -->|grid| re
+  re -->|list of steps| bv
+  classDef input fill:#2f6fb5,stroke:#9cc9f5,color:#fff
+  classDef rules fill:#ffcd4a,stroke:#8a6100,color:#1b1300
+  classDef data fill:#6b3fd1,stroke:#c9b3ff,color:#fff
+  classDef screen fill:#2a7f55,stroke:#95e0b8,color:#fff
+```
+
+Blue is what the player does, yellow is rules, purple is data files, green is the screen.
+
+## What each part does
 
 - `Board` is a grid of values. `swap`, `match`, `clear`, `fall` and `refill` are pure functions.
 - `resolve(board)` returns a list of steps.

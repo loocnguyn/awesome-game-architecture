@@ -2,7 +2,34 @@
 
 Generated levels, permanent death and many rules that interact.
 
-## Shape
+## How it fits together
+
+```mermaid
+flowchart TB
+  bt["Buttons"]:::input
+  ai["AI"]:::rules
+  tq["TurnQueue"]:::rules
+  rn["Rng"]:::rules
+  ac["Action"]:::rules
+  mg["MapGenerator"]:::rules
+  en["Map and entities"]:::rules
+  sc["Screen"]:::screen
+  bt -->|choice| tq
+  ai -->|choice| tq
+  tq -->|runs| ac
+  rn -->|seed| mg
+  ac -->|changes| en
+  mg -->|creates| en
+  en -->|draws| sc
+  classDef input fill:#2f6fb5,stroke:#9cc9f5,color:#fff
+  classDef rules fill:#ffcd4a,stroke:#8a6100,color:#1b1300
+  classDef data fill:#6b3fd1,stroke:#c9b3ff,color:#fff
+  classDef screen fill:#2a7f55,stroke:#95e0b8,color:#fff
+```
+
+Blue is what the player does, yellow is rules, purple is data files, green is the screen.
+
+## What each part does
 
 - `Rng` gives every system its own seeded stream: map, loot, combat.
 - `MapGenerator` returns plain data and knows nothing about drawing.

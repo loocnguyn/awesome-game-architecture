@@ -2,7 +2,36 @@
 
 Hundreds or thousands of simple enemies, and upgrades that multiply each other.
 
-## Shape
+## How it fits together
+
+```mermaid
+flowchart TB
+  wa["Wave timeline"]:::data
+  sp["Spawner"]:::rules
+  up["Upgrade data"]:::data
+  es["EnemySystem"]:::rules
+  ud["UpgradeDraft"]:::rules
+  gr["Grid"]:::rules
+  st["Stats"]:::rules
+  hi["Hits and damage"]:::rules
+  sc["Screen"]:::screen
+  wa -->|minute| sp
+  sp -->|enemies| es
+  es -->|positions| gr
+  up -->|choices| ud
+  ud -->|modifiers| st
+  gr -->|who is near| hi
+  st -->|numbers| hi
+  hi -->|effects| sc
+  classDef input fill:#2f6fb5,stroke:#9cc9f5,color:#fff
+  classDef rules fill:#ffcd4a,stroke:#8a6100,color:#1b1300
+  classDef data fill:#6b3fd1,stroke:#c9b3ff,color:#fff
+  classDef screen fill:#2a7f55,stroke:#95e0b8,color:#fff
+```
+
+Blue is what the player does, yellow is rules, purple is data files, green is the screen.
+
+## What each part does
 
 - `Spawner` follows a timeline: minute, enemy type, rate.
 - `EnemySystem` updates all enemies as arrays in one loop, not one script per enemy.
