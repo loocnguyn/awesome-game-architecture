@@ -5,7 +5,9 @@ for (const button of document.querySelectorAll("[data-copy]")) {
       await navigator.clipboard.writeText(button.dataset.copy);
       button.textContent = "Copied";
     } catch {
-      button.textContent = "Select the text above to copy it";
+      // The browser refused: select the prompt, so Ctrl+C is all that is left to do.
+      getSelection().selectAllChildren(button.previousElementSibling);
+      button.textContent = "Selected, now press Ctrl+C";
     }
     setTimeout(() => (button.textContent = label), 2500);
   });
