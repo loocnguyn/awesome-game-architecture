@@ -1,0 +1,43 @@
+# Turn-based RPG
+
+Battles are a rules engine. The screen only plays back what the rules decided.
+
+## Shape
+
+- `Battle` is plain code: units, turn order, and `apply(action)` that returns a list of events.
+- `BattleView` plays those events one by one: animation, number, sound.
+- `Skill` is data: cost, target rule, list of effects.
+- `Party`, `Inventory` and `Quests` live outside the battle and are what you save.
+
+## Patterns that pay off
+
+- **[Command](https://gameprogrammingpatterns.com/command.html)**: a chosen skill is an object that can be queued, checked and replayed.
+- **[Event Queue](https://gameprogrammingpatterns.com/event-queue.html)**: rules finish at once while the screen takes its time.
+- **[Type Object](https://gameprogrammingpatterns.com/type-object.html)**: skills, statuses and monsters are data.
+- **[State Machine](https://gameprogrammingpatterns.com/state.html)**: battle phases: choose, resolve, win, lose.
+
+## Keep in data files
+
+Skills, statuses, monsters, encounters, level curve, dialogue, quests.
+
+## Test this first
+
+Run a full battle without opening a window and check who wins.
+
+## Common mistake
+
+Damage is applied inside an animation callback. Skipping the animation then skips the damage.
+
+## Start from
+
+| Repo | What it is | Language | License |
+| --- | --- | --- | --- |
+| [godot-open-rpg](https://github.com/gdquest-demos/godot-open-rpg) | Turn-based combat demo for Godot | GDScript | MIT |
+
+## Read the code of
+
+| Repo | What it is | Language | License |
+| --- | --- | --- | --- |
+| [open-project-1](https://github.com/UnityTechnologies/open-project-1) | Unity adventure game built in the open (not turn-based, useful for its structure) | C# | Apache-2.0 |
+
+[All game types](../README.md#pick-your-game-type)
