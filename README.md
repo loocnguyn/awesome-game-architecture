@@ -135,7 +135,7 @@ and follow it to plan the structure of my game before writing code.
 
 Claude Code users can copy [skills/game-architecture](skills/game-architecture) into `~/.claude/skills/`.
 
-Need art and sound too? See [Awesome Free Game Assets](https://github.com/loocnguyn/awesome-free-game-assets).
+Need art and sound too? See [Awesome Free Game Assets](https://github.com/loocnguyn/awesome-free-game-assets) and [Awesome Free Game Sounds](https://github.com/loocnguyn/awesome-free-game-sounds).
 
 ## About the license column
 
